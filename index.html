@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hub de Guias Práticos — Conhecimento Direto ao Ponto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --surface-alt: #f0f5f2;
+      --text: #14201a;
+      --muted: #55665e;
+      --primary: #164232;
+      --primary-hover: #1f5a44;
+      --primary-soft: #e2efe9;
+      --accent: #c47d2b;
+      --border: #dde7e1;
+      --glow: radial-gradient(circle at top right, rgba(22, 66, 50, 0.12), transparent 55%);
+      --shadow-sm: 0 4px 14px rgba(15, 34, 25, 0.04);
+      --shadow-md: 0 14px 34px rgba(15, 34, 25, 0.08);
+      --radius: 18px;
+    }
+
+    body.dark {
+      --bg: #0c120f;
+      --surface: #141c18;
+      --surface-alt: #1b2620;
+      --text: #edf3ef;
+      --muted: #96a89f;
+      --primary: #47a379;
+      --primary-hover: #5ac091;
+      --primary-soft: rgba(71, 163, 121, 0.16);
+      --accent: #e09f4f;
+      --border: #24332b;
+      --glow: radial-gradient(circle at top right, rgba(71, 163, 121, 0.13), transparent 55%);
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      position: relative;
+      overflow-x: hidden;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      background: var(--glow);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--surface) 82%, transparent);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.15rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 11px;
+      transition: transform 0.16s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+      color: #fff;
+      padding: 10px 18px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      box-shadow: 0 6px 16px rgba(22, 66, 50, 0.18);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+      padding: 10px 14px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--primary);
+      background: var(--surface-alt);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 46px 0 24px;
+    }
+
+    .hero-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: clamp(24px, 4.5vw, 44px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.02em;
+      padding: 6px 13px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-family: "Newsreader", Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(2.1rem, 4.5vw, 3.15rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      max-width: 20ch;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      max-width: 58ch;
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 26px;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .search-wrap {
+      position: relative;
+      max-width: 540px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 1.1rem;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 13px 16px 13px 42px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .search-input:focus,
+    .form-grid input:focus,
+    .form-grid textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .chip:hover {
+      color: var(--text);
+      border-color: var(--primary);
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Grid de Guias */
+    .main-content {
+      padding: 22px 0 72px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 20px;
+      gap: 12px;
+    }
+
+    .section-header h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .guides-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 20px;
+    }
+
+    .guide-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .guide-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+    }
+
+    .guide-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .guide-card h3 {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .guide-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .guide-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .price-label {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--accent);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(8, 14, 11, 0.65);
+      backdrop-filter: blur(5px);
+      display: grid;
+      place-items: center;
+      padding: 18px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .modal {
+      width: min(760px, 100%);
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-sm {
+      width: min(540px, 100%);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h2 {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 1.65rem;
+      margin-top: 8px;
+      line-height: 1.2;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .modal-body {
+      padding: 22px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .chapter-box {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--primary);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .chapter-box h4 {
+      margin-bottom: 6px;
+      color: var(--primary);
+      font-size: 1rem;
+    }
+
+    .chapter-box p {
+      font-size: 0.95rem;
+    }
+
+    /* Playbook Rápido */
+    .quick-block {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .quick-block h4 {
+      font-size: 1rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .diag-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .diag-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.9rem;
+    }
+
+    .diag-card strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .phrase-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .phrase-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .phrase-context {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .phrase-quote {
+      font-size: 0.93rem;
+    }
+
+    .copy-btn {
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 9px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .copy-btn:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .radar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .radar-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .radar-item input {
+      margin-top: 3px;
+      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .radar-status {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Form */
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-top: 16px;
+    }
+
+    .form-grid label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .form-grid input,
+    .form-grid textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+      font-weight: 400;
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      background: color-mix(in srgb, var(--surface) 60%, transparent);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+
+    code {
+      background: var(--surface-alt);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#" class="brand" id="resetHome">
+        <span class="brand-badge">G</span>
+        <div>
+          <strong>Hub de Guias</strong>
+          <span>Biblioteca editorial de guias</span>
+        </div>
+      </a>
+
+      <div class="topbar-actions">
+        <button class="btn-ghost" id="toggleTheme" type="button" aria-label="Alternar tema">
+          🌙 Tema
+        </button>
+        <button class="btn-primary" id="openNewGuideModal" type="button">
+          + Novo Guia
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-box">
+      <span class="tag">✦ Catálogo Curado &amp; Escalável</span>
+      <h1>Guias claros e práticos para aplicar no dia a dia.</h1>
+      <p>
+        Conteúdo direto ao ponto, organizado por tema e sem enrolação. Escolha um guia
+        para ler agora ou adicione novos materiais conforme o catálogo cresce.
+      </p>
+
+      <div class="controls">
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Buscar guia por título, assunto ou palavra-chave..."
+          />
+        </div>
+        <div class="categories" id="categoryFilters"></div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container main-content">
+    <div class="section-header">
+      <div>
+        <h2 id="resultsTitle">Todos os guias</h2>
+        <span id="resultsCount" class="muted"></span>
+      </div>
+    </div>
+
+    <div class="guides-grid" id="guidesGrid"></div>
+  </main>
+
+  <!-- Modal / Leitor do Guia -->
+  <div class="modal-backdrop hidden" id="readerBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+      <div class="modal-header">
+        <div>
+          <span class="pill" id="readerCategory"></span>
+          <h2 id="readerTitle"></h2>
+          <p class="muted" id="readerMeta"></p>
+        </div>
+        <button class="icon-btn" id="closeReader" type="button" aria-label="Fechar leitor">✕</button>
+      </div>
+
+      <div class="modal-body" id="readerBody"></div>
+
+      <div class="modal-footer" id="readerFooter"></div>
+    </div>
+  </div>
+
+  <!-- Modal para Adicionar Novo Guia ao Catálogo -->
+  <div class="modal-backdrop hidden" id="createBackdrop">
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="createTitle">
+      <div class="modal-header">
+        <h2 id="createTitle">Adicionar novo guia</h2>
+        <button class="icon-btn" id="closeCreate" type="button" aria-label="Fechar">✕</button>
+      </div>
+
+      <form id="newGuideForm" class="form-grid">
+        <label>
+          Título do guia
+          <input type="text" name="title" required placeholder="Ex: Guia de Produtividade nos Estudos" />
+        </label>
+
+        <label>
+          Categoria
+          <input type="text" name="category" required placeholder="Ex: Hábitos, Estudos, Saúde, Tech" />
+        </label>
+
+        <label>
+          Tempo de leitura
+          <input type="text" name="readTime" required placeholder="Ex: 3 min de leitura rápida" />
+        </label>
+
+        <label>
+          Resumo curto
+          <textarea name="summary" rows="2" required placeholder="O que o leitor vai aplicar neste guia?"></textarea>
+        </label>
+
+        <label>
+          Conteúdo (separe seções com linha em branco)
+          <textarea name="sections" rows="5" required placeholder="1. Diagnóstico rápido&#10;O que observar em 10 segundos...&#10;&#10;2. Ação imediata&#10;O que fazer hoje mesmo."></textarea>
+        </label>
+
+        <div class="form-actions">
+          <button type="button" class="btn-ghost" id="cancelCreate">Cancelar</button>
+          <button type="submit" class="btn-primary">Salvar no catálogo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Hub de Guias — Feito para crescer com novos conteúdos.</span>
+      <span class="muted">Edite o código para publicar novos guias permanentemente.</span>
+    </div>
+  </footer>
+
+  <script>
+    const initialGuides = [
+      {
+        id: "mapa-persuasao-limites",
+        title: "Mapa Rápido: Persuasão, Limites e Sinais de Manipulação",
+        category: "Comunicação & Limites",
+        readTime: "2–3 min • Consulta rápida",
+        accessType: "Playbook Rápido",
+        summary:
+          "Diagnóstico em 10 segundos, frases curtas para copiar e usar na hora e radar de sinais de pressão ou culpa — sem textão.",
+        ctaText: "Concluir consulta",
+        quickPlaybook: {
+          diagnosis: [
+            {
+              label: "Pedido limpo",
+              desc: "Explica o motivo, dá espaço para pensar e aceita 'não' sem criar drama."
+            },
+            {
+              label: "Pressão / manipulação",
+              desc: "Tenta apressar, jogar culpa ou virar o jogo quando você discorda."
+            }
+          ],
+          phrases: [
+            {
+              context: "Contra pressa / ultimato",
+              quote: "Entendi que é importante, mas não decido no aperto. Te falo depois."
+            },
+            {
+              context: "Contra culpa",
+              quote: "Não estou tentando te prejudicar, só estou vendo por outro ângulo."
+            },
+            {
+              context: "Dizer 'não' sem se explicar demais",
+              quote: "Dessa vez não vai dar."
+            },
+            {
+              context: "Pedir algo com clareza",
+              quote: "Se a gente fizer X agora, resolve Y sem travar o resto. O que você acha?"
+            }
+          ],
+          radar: [
+            "A pessoa faz você pedir desculpa por algo que ela mesma causou.",
+            "Muda de assunto ou ataca sua intenção quando você aponta um fato.",
+            "Só aceita quando você concorda 100%; qualquer ressalva vira conflito."
+          ]
+        },
+        chapters: []
+      },
+      {
+        id: "emagrecimento-pratico",
+        title: "Guia Prático de Emagrecimento",
+        category: "Saúde & Hábitos",
+        readTime: "7 min de leitura",
+        accessType: "Guia Completo • R$ 24,90",
+        summary:
+          "Como perder gordura com constância usando déficit calórico leve, montagem inteligente de prato, água, sono e movimento diário — sem dietas malucas.",
+        ctaText: "Acessar / Comprar Guia",
+        chapters: [
+          {
+            heading: "1. Balanço Energético e Constância",
+            text: "Perder gordura depende de gastar mais energia do que se consome ao longo do tempo (déficit calórico leve). Constância diária vence dietas extremas que duram poucos dias."
+          },
+          {
+            heading: "2. Montagem do Prato e Fatores Invisíveis",
+            text: "Priorize proteínas para saciedade, vegetais para volume, carboidratos na medida certa e moderação com doces. Combine isso com ~35 ml de água por kg, 7 a 8h de sono e movimento fora do treino."
+          },
+          {
+            heading: "3. Ação Rápida",
+            text: "Evite calorias líquidas durante esta semana, inclua proteína nas refeições principais e avalie seu progresso além da balança (roupas, medidas e energia)."
+          }
+        ]
+      },
+      {
+        id: "rotina-de-estudos",
+        title: "Guia de Estudo Ativo e Foco",
+        category: "Estudos",
+        readTime: "4 min de leitura",
+        accessType: "Gratuito",
+        summary:
+          "Método simples para revisar conteúdos, evitar procrastinação e reter mais informação sem passar horas relendo a mesma página.",
+        ctaText: "Marcar como concluído",
+        chapters: [
+          {
+            heading: "1. Estudo Ativo > Leitura Passiva",
+            text: "Em vez de apenas grifar ou reler, feche o caderno e tente explicar o assunto com suas próprias palavras ou resolver exercícios logo após a teoria."
+          },
+          {
+            heading: "2. Blocos Curtos e Revisão Espaçada",
+            text: "Estude em blocos focados com pausas curtas e revise os pontos difíceis em 24 horas e depois em alguns dias para fixar na memória de longo prazo."
+          }
+        ]
+      },
+      {
+        id: "disciplina-e-habitos",
+        title: "Guia de Consistência nos Treinos",
+        category: "Treino & Físico",
+        readTime: "4 min de leitura",
+        accessType: "Gratuito",
+        summary:
+          "Como manter regularidade nos treinos da semana mesmo nos dias de cansaço, preguiça ou rotina apertada.",
+        ctaText: "Marcar como concluído",
+        chapters: [
+          {
+            heading: "1. Regra do Mínimo Viável",
+            text: "Em dias difíceis, faça uma versão reduzida do treino ou foque na técnica e no aquecimento em vez de faltar por completo."
+          },
+          {
+            heading: "2. Ambiente Pronto",
+            text: "Deixe roupa, garrafa e equipamentos separados com antecedência para reduzir o atrito na hora de começar."
+          }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "hub_guias_custom_v2";
+    const THEME_KEY = "hub_guias_theme_v1";
+
+    let guides = loadGuides();
+    let selectedCategory = "Todos";
+    let searchTerm = "";
+
+    const guidesGrid = document.getElementById("guidesGrid");
+    const categoryFilters = document.getElementById("categoryFilters");
+    const searchInput = document.getElementById("searchInput");
+    const resultsTitle = document.getElementById("resultsTitle");
+    const resultsCount = document.getElementById("resultsCount");
+
+    const readerBackdrop = document.getElementById("readerBackdrop");
+    const readerCategory = document.getElementById("readerCategory");
+    const readerTitle = document.getElementById("readerTitle");
+    const readerMeta = document.getElementById("readerMeta");
+    const readerBody = document.getElementById("readerBody");
+    const readerFooter = document.getElementById("readerFooter");
+
+    const createBackdrop = document.getElementById("createBackdrop");
+    const newGuideForm = document.getElementById("newGuideForm");
+
+    function loadGuides() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) return [...initialGuides];
+        const parsed = JSON.parse(saved);
+        return Array.isArray(parsed) && parsed.length ? parsed : [...initialGuides];
+      } catch {
+        return [...initialGuides];
+      }
+    }
+
+    function saveGuides() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(guides));
+    }
+
+    function getCategories() {
+      const set = new Set(guides.map((g) => g.category));
+      return ["Todos", ...Array.from(set)];
+    }
+
+    function renderCategories() {
+      const categories = getCategories();
+      categoryFilters.innerHTML = "";
+
+      categories.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `chip ${cat === selectedCategory ? "active" : ""}`;
+        btn.textContent = cat;
+        btn.addEventListener("click", () => {
+          selectedCategory = cat;
+          renderCategories();
+          renderGuides();
+        });
+        categoryFilters.appendChild(btn);
+      });
+    }
+
+    function getFilteredGuides() {
+      return guides.filter((guide) => {
+        const matchesCategory =
+          selectedCategory === "Todos" || guide.category === selectedCategory;
+
+        const query = searchTerm.trim().toLowerCase();
+        const matchesSearch =
+          !query ||
+          guide.title.toLowerCase().includes(query) ||
+          guide.summary.toLowerCase().includes(query) ||
+          guide.category.toLowerCase().includes(query);
+
+        return matchesCategory && matchesSearch;
+      });
+    }
+
+    function renderGuides() {
+      const filtered = getFilteredGuides();
+      resultsTitle.textContent =
+        selectedCategory === "Todos" ? "Todos os guias" : `Categoria: ${selectedCategory}`;
+      resultsCount.textContent = `${filtered.length} ${filtered.length === 1 ? "guia encontrado" : "guias encontrados"}`;
+
+      if (!filtered.length) {
+        guidesGrid.innerHTML = `
+          <div class="guide-card">
+            <div>
+              <h3>Nenhum guia encontrado</h3>
+              <p>Tente buscar por outro termo ou limpe o filtro de categoria.</p>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      guidesGrid.innerHTML = filtered
+        .map(
+          (guide) => `
+          <article class="guide-card">
+            <div>
+              <div class="guide-top">
+                <span class="pill">${escapeHtml(guide.category)}</span>
+                <span class="muted">${escapeHtml(guide.readTime)}</span>
+              </div>
+              <h3>${escapeHtml(guide.title)}</h3>
+              <p>${escapeHtml(guide.summary)}</p>
+            </div>
+
+            <div class="guide-footer">
+              <span class="price-label">${escapeHtml(guide.accessType)}</span>
+              <button type="button" class="btn-primary" data-open-guide="${escapeHtml(guide.id)}">
+                Abrir guia
+              </button>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+
+      guidesGrid.querySelectorAll("[data-open-guide]").forEach((btn) => {
+        btn.addEventListener("click", () => openGuideReader(btn.dataset.openGuide));
+      });
+    }
+
+    function renderQuickPlaybook(pb) {
+      const diagHtml = pb.diagnosis
+        .map(
+          (item) => `
+          <div class="diag-card">
+            <strong>${escapeHtml(item.label)}</strong>
+            <span class="muted">${escapeHtml(item.desc)}</span>
+          </div>
+        `
+        )
+        .join("");
+
+      const phrasesHtml = pb.phrases
+        .map(
+          (item, idx) => `
+          <div class="phrase-item">
+            <div>
+              <span class="phrase-context">${escapeHtml(item.context)}</span>
+              <span class="phrase-quote">"${escapeHtml(item.quote)}"</span>
+            </div>
+            <button type="button" class="copy-btn" data-copy-idx="${idx}">Copiar</button>
+          </div>
+        `
+        )
+        .join("");
+
+      const radarHtml = pb.radar
+        .map(
+          (signal, idx) => `
+          <label class="radar-item">
+            <input type="checkbox" class="radar-check" data-radar-idx="${idx}" />
+            <span>${escapeHtml(signal)}</span>
+          </label>
+        `
+        )
+        .join("");
+
+      readerBody.innerHTML = `
+        <div class="quick-block">
+          <h4>1. O que está rolando? (10 seg)</h4>
+          <div class="diag-grid">${diagHtml}</div>
+        </div>
+
+        <div class="quick-block">
+          <h4>2. Respostas curtas para usar na hora</h4>
+          <div class="phrase-list">${phrasesHtml}</div>
+        </div>
+
+        <div class="quick-block">
+          <h4>3. Radar de sinais de alerta</h4>
+          <div class="radar-list">${radarHtml}</div>
+          <div class="radar-status" id="radarStatus">0 de ${pb.radar.length} sinais marcados</div>
+        </div>
+      `;
+
+      readerBody.querySelectorAll("[data-copy-idx]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const quoteText = pb.phrases[Number(btn.dataset.copyIdx)].quote;
+          try {
+            await navigator.clipboard.writeText(quoteText);
+          } catch {
+            // Fallback silencioso caso o clipboard seja bloqueado
+          }
+          const original = btn.textContent;
+          btn.textContent = "Copiado ✓";
+          setTimeout(() => {
+            btn.textContent = original;
+          }, 1400);
+        });
+      });
+
+      const radarStatus = document.getElementById("radarStatus");
+      const checkboxes = readerBody.querySelectorAll(".radar-check");
+      checkboxes.forEach((chk) => {
+        chk.addEventListener("change", () => {
+          const checkedCount = Array.from(checkboxes).filter((c) => c.checked).length;
+          if (checkedCount === 0) {
+            radarStatus.textContent = `0 de ${pb.radar.length} sinais marcados`;
+          } else if (checkedCount === 1) {
+            radarStatus.textContent = `1 sinal marcado — vale manter atenção e responder com calma.`;
+          } else {
+            radarStatus.textContent = `${checkedCount} sinais marcados — padrão de pressão forte; priorize seu limite e não entre em debate.`;
+          }
+        });
+      });
+    }
+
+    function openGuideReader(id) {
+      const guide = guides.find((g) => g.id === id);
+      if (!guide) return;
+
+      readerCategory.textContent = guide.category;
+      readerTitle.textContent = guide.title;
+      readerMeta.textContent = `${guide.readTime} • ${guide.accessType}`;
+
+      if (guide.quickPlaybook) {
+        renderQuickPlaybook(guide.quickPlaybook);
+      } else {
+        readerBody.innerHTML = guide.chapters
+          .map(
+            (ch) => `
+            <div class="chapter-box">
+              <h4>${escapeHtml(ch.heading)}</h4>
+              <p>${escapeHtml(ch.text)}</p>
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      readerFooter.innerHTML = `
+        <span class="muted">${escapeHtml(guide.summary)}</span>
+        <button type="button" class="btn-primary" id="readerActionBtn">${escapeHtml(guide.ctaText || "Concluir leitura")}</button>
+      `;
+
+      document.getElementById("readerActionBtn").addEventListener("click", () => {
+        closeGuideReader();
+      });
+
+      readerBackdrop.classList.remove("hidden");
+    }
+
+    function closeGuideReader() {
+      readerBackdrop.classList.add("hidden");
+    }
+
+    function openCreateModal() {
+      createBackdrop.classList.remove("hidden");
+    }
+
+    function closeCreateModal() {
+      createBackdrop.classList.add("hidden");
+      newGuideForm.reset();
+    }
+
+    newGuideForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = new FormData(newGuideForm);
+
+      const rawBlocks = String(data.get("sections") || "")
+        .split(/\n\s*\n/)
+        .map((block) => block.trim())
+        .filter(Boolean);
+
+      const chapters = rawBlocks.map((block, index) => {
+        const lines = block.split("\n");
+        const firstLine = lines[0].trim();
+        const rest = lines.slice(1).join(" ").trim();
+
+        if (rest) {
+          return { heading: firstLine, text: rest };
+        }
+        return { heading: `Seção ${index + 1}`, text: firstLine };
+      });
+
+      const title = String(data.get("title")).trim();
+      const newGuide = {
+        id: `${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${Date.now()}`,
+        title,
+        category: String(data.get("category")).trim(),
+        readTime: String(data.get("readTime")).trim(),
+        accessType: "Gratuito",
+        summary: String(data.get("summary")).trim(),
+        ctaText: "Marcar como concluído",
+        chapters: chapters.length
+          ? chapters
+          : [{ heading: "Conteúdo Principal", text: String(data.get("summary")).trim() }]
+      };
+
+      guides = [newGuide, ...guides];
+      saveGuides();
+      selectedCategory = "Todos";
+      renderCategories();
+      renderGuides();
+      closeCreateModal();
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchTerm = e.target.value;
+      renderGuides();
+    });
+
+    document.getElementById("closeReader").addEventListener("click", closeGuideReader);
+    readerBackdrop.addEventListener("click", (e) => {
+      if (e.target === readerBackdrop) closeGuideReader();
+    });
+
+    document.getElementById("openNewGuideModal").addEventListener("click", openCreateModal);
+    document.getElementById("closeCreate").addEventListener("click", closeCreateModal);
+    document.getElementById("cancelCreate").addEventListener("click", closeCreateModal);
+    createBackdrop.addEventListener("click", (e) => {
+      if (e.target === createBackdrop) closeCreateModal();
+    });
+
+    document.getElementById("resetHome").addEventListener("click", (e) => {
+      e.preventDefault();
+      selectedCategory = "Todos";
+      searchTerm = "";
+      searchInput.value = "";
+      renderCategories();
+      renderGuides();
+    });
+
+    // Tema claro / escuro
+    const toggleThemeBtn = document.getElementById("toggleTheme");
+    if (localStorage.getItem(THEME_KEY) === "dark") {
+      document.body.classList.add("dark");
+      toggleThemeBtn.textContent = "☀️ Tema";
+    }
+
+    toggleThemeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+      toggleThemeBtn.textContent = isDark ? "☀️ Tema" : "🌙 Tema";
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    renderCategories();
+    renderGuides();
+  </script>
+</body>
+</html>
